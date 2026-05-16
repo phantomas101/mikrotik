@@ -1,31 +1,31 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
-    <meta name="theme-color" content="#15213b">
-    <title>شبكة الخليجية - المتجر</title>
+    <meta name="theme-color" content="#d4af37">
+    <title>شبكة الخليجية - الدخول</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
     <div class="container">
         <div class="screen">
-            
             <div class="logo">
-                <img src="img/logo.png" alt="الخليجية">
+                <div class="logo-circle">
+                    <span class="logo-icon">💧</span>
+                </div>
             </div>
 
             <div class="login">
                 <h1 class="title">أهلاً بك في الخليجية</h1>
 
-                <div id="error" style="color: #ff4b4b; text-align: center; margin-bottom: 10px; font-size: 0.9rem;"></div>
+                <div id="error" style="color: #ff6b6b; text-align: center; margin-bottom: 10px; font-size: 0.9rem; display: none;"></div>
 
-                <form name="login" action="javascript:void(0);" method="post">
-                    <input type="text" name="username" class="app-input" placeholder="أدخل كود الكارت" required>
+                <form name="login" id="loginForm" action="javascript:void(0);" method="post">
+                    <input type="text" id="username" name="username" class="app-input" placeholder="أدخل كود الكارت" required>
                     
                     <button type="submit" class="login-submit">
-                        <img src="img/button.png" alt="دخول الشبكة">
+                        <span class="btn-text">دخول الشبكة</span>
                     </button>
                 </form>
             </div>
@@ -33,9 +33,25 @@
             <div id="status" class="app" style="display:none;">
                 <div class="app-top"><p class="title">تفاصيل الاستخدام</p></div>
                 <div class="app-bot">
+                    <div class="status-item">
+                        <span class="status-label">الحالة:</span>
+                        <span class="status-value" id="statusValue">متصل</span>
                     </div>
+                    <div class="status-item">
+                        <span class="status-label">المستخدم:</span>
+                        <span class="status-value" id="userValue">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">IP:</span>
+                        <span class="status-value" id="ipValue">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">الوقت المتبقي:</span>
+                        <span class="status-value" id="timeValue">-</span>
+                    </div>
+                </div>
                 <button class="app-submit logout-submit login-submit" style="margin-top:20px;">
-                    <img src="img/button.png" alt="تسجيل الخروج" style="filter: hue-rotate(180deg);">
+                    <span class="btn-text">تسجيل الخروج</span>
                 </button>
             </div>
 
@@ -47,10 +63,7 @@
         </div>
     </div>
 
-    <script src="js/hotInImprover.min.js"></script>
-    <script src="js/hotCookie.min.js"></script>
-    <script src="js/hotBlocker.min.js" enable-hot-blocker try-count="10" block-time="1"></script>
-    <script src="js/main.min.js" link-login-only="$(link-login-only)"></script>
+    <script src="js/main.min.js"></script>
 
 </body>
 </html>
