@@ -1,0 +1,141 @@
+/* 1. استدعاء الخطوط المحلية من مجلد fonts */
+@font-face {
+    font-family: 'CairoBold';
+    src: url('../fonts/Cairo-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'SegoeUI';
+    src: url('../fonts/Segoe UI.ttf') format('truetype');
+}
+
+/* 2. تصفير الإعدادات الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    height: 100%;
+    direction: rtl;
+    font-family: 'SegoeUI', Tahoma, sans-serif;
+    /* خلفية الصفحة */
+    background: url('../img/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+}
+
+.container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.1); /* تعتيم بسيط جداً للخلفية */
+}
+
+/* 3. تأثير الزجاج الحقيقي (المستطيل الرئيسي) */
+.screen {
+    width: 90%;
+    max-width: 420px;
+    height: 90vh;
+    
+    /* شفافية فائقة لتأثير الكريستال */
+    background: rgba(255, 255, 255, 0.003); 
+    
+    /* تغبيش قوي مع زيادة تشبع ألوان الخلفية */
+    backdrop-filter: blur(40px) saturate(150%); 
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    
+    /* إطار كريستالي نحيف جداً مع لمعة علوية */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.3); 
+    
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 25px;
+    
+    /* ظل ناعم جداً لبروز الزجاج */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+/* 4. اللوجو والعناوين */
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.logo img {
+    width: 220px;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+}
+
+h1, .title {
+    font-family: 'CairoBold';
+    color: #fff;
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* 5. خانات الإدخال (تصميم زجاجي مدمج) */
+input[type="text"], .app-input {
+    width: 100%;
+    padding: 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: rgba(0, 0, 0, 0.3);
+    color: #f2d279;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: rgba(212, 175, 55, 0.8);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* 6. الزرار الصورة */
+.login-submit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+.login-submit img {
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+    transition: 0.2s;
+}
+.login-submit:active img {
+    transform: scale(0.96);
+}
+
+/* 7. الفوتر (التذييل) */
+.footer-text {
+    margin-top: auto;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* إضافات لصفحة الحالة والخطأ */
+#error {
+    color: #ff6b6b;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 5px;
+}

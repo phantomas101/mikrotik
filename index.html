@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#15213b">
+    <title>شبكة الخليجية - المتجر</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="screen">
+            
+            <div class="logo">
+                <img src="img/logo.png" alt="الخليجية">
+            </div>
+
+            <div class="login">
+                <h1 class="title">أهلاً بك في الخليجية</h1>
+
+                <div id="error" style="color: #ff4b4b; text-align: center; margin-bottom: 10px; font-size: 0.9rem;"></div>
+
+                <form name="login" action="javascript:void(0);" method="post">
+                    <input type="text" name="username" class="app-input" placeholder="أدخل كود الكارت" required>
+                    
+                    <button type="submit" class="login-submit">
+                        <img src="img/button.png" alt="دخول الشبكة">
+                    </button>
+                </form>
+            </div>
+
+            <div id="status" class="app" style="display:none;">
+                <div class="app-top"><p class="title">تفاصيل الاستخدام</p></div>
+                <div class="app-bot">
+                    </div>
+                <button class="app-submit logout-submit login-submit" style="margin-top:20px;">
+                    <img src="img/button.png" alt="تسجيل الخروج" style="filter: hue-rotate(180deg);">
+                </button>
+            </div>
+
+            <div class="footer-text">
+                <p>دراو - أسوان | شبكة الخليجية</p>
+                <p>جميع الحقوق محفوظة لـ "المتجر" &copy;</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/hotInImprover.min.js"></script>
+    <script src="js/hotCookie.min.js"></script>
+    <script src="js/hotBlocker.min.js" enable-hot-blocker try-count="10" block-time="1"></script>
+    <script src="js/main.min.js" link-login-only="$(link-login-only)"></script>
+
+</body>
+</html>

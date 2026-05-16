@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة تأثير الزجاج - المتجر</title>
+    <style>
+        /* إعدادات الخلفية والخط */
+        body, html {
+            height: 100%;
+            margin: 0;
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* استخدمنا خلفية ملونة قوية عشان تأثير الزجاج يبان بوضوح */
+            background: url('img/bg.jpg') no-repeat center center fixed;
+            background-color: #1a1a2e; /* لون احتياطي */
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* حاوية الزجاج (The Glass Card) */
+        .glass-card {
+            width: 90%;
+            max-width: 400px;
+            padding: 50px 30px;
+            border-radius: 40px;
+            position: relative;
+            text-align: center;
+
+            /* سر الخلطة: شفافية فائقة + بلور قوي + تشبع ألوان */
+            background: rgba(255, 255, 255, 0.005); 
+            backdrop-filter: blur(40px) saturate(160%);
+            -webkit-backdrop-filter: blur(40px) saturate(160%);
+
+            /* إطار كريستالي نحيف بلمعة علوية */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+
+            /* ظل ناعم جداً للعمق */
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-test {
+            width: 180px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+
+        h2 {
+            color: white;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* خانة إدخال زجاجية */
+        .glass-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: #f2d279;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* زرار تجريبي */
+        .glass-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #d4af37, #f2d279);
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .glass-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <img src="img/logo.png" alt="اللوجو" class="logo-test">
+        
+        <h2>تجربة الشفافية</h2>
+        
+        <input type="text" class="glass-input" placeholder="أدخل الكود هنا">
+        
+        <button class="glass-btn">تجربة الدخول</button>
+
+        <p style="color: rgba(255,255,255,0.4); margin-top: 30px; font-size: 0.8rem;">
+            تصميم كريستالي - الخليجية
+        </p>
+    </div>
+
+</body>
+</html>
