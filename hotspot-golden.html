@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الذهبية - Hotspot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arabic Typesetting', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .phone-frame {
+            background: #000;
+            border-radius: 50px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8),
+                        inset 0 0 20px rgba(255, 215, 0, 0.1);
+            border: 2px solid #333;
+        }
+
+        .phone-screen {
+            background: linear-gradient(180deg, #2a2520 0%, #1a1410 50%, #0f0c0a 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            aspect-ratio: 9/18;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screen-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 30px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffc700 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 70px;
+            font-weight: bold;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6),
+                        inset 0 0 20px rgba(255, 255, 255, 0.3),
+                        0 10px 30px rgba(0, 0, 0, 0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            color: #e8d7b8;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-label {
+            display: block;
+            color: #ffd700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e8d7b8;
+            font-size: 14px;
+            font-family: 'Arabic Typesetting', 'Arial', sans-serif;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="password"]::placeholder {
+            color: rgba(232, 215, 184, 0.5);
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arabic Typesetting', 'Arial', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffc700 100%);
+            color: #000;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #8b7355;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .time {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 12px;
+            color: #888;
+            font-family: 'Courier New', monospace;
+        }
+
+        .status-bar {
+            height: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 12px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .phone-frame {
+                padding: 8px;
+            }
+
+            .screen-content {
+                padding: 30px 20px;
+            }
+
+            .logo-container {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo {
+                font-size: 60px;
+            }
+
+            .welcome-text {
+                font-size: 16px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <div class="status-bar">
+                    <span id="time">٢٠:٠٨</span>
+                    <span>📶 📡 🔋</span>
+                </div>
+
+                <div class="screen-content">
+                    <div class="logo-container">
+                        <div class="logo">💧</div>
+                    </div>
+
+                    <div class="welcome-text">أهلا بك في الحديقة</div>
+
+                    <form id="loginForm" style="width: 100%;">
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label class="input-label">اسم المستخدم</label>
+                                <input type="text" id="username" name="username" placeholder="أدخل اسمك" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">كلمة المرور</label>
+                                <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required>
+                            </div>
+                            <div class="error-message" id="errorMsg"></div>
+                        </div>
+
+                        <div class="button-container">
+                            <button type="submit" class="btn btn-primary">دخول الشبكة</button>
+                            <button type="reset" class="btn btn-secondary">إعادة تعيين</button>
+                        </div>
+                    </form>
+
+                    <div class="footer-text">
+                        <p>السيت ١٦ مايو ٢٠٢٦</p>
+                        <p style="margin-top: 8px; font-size: 11px; opacity: 0.7;">© جميع الحقوق محفوظة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحديث الوقت
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('time').textContent = hours + ':' + minutes;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // معالجة نموذج تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!username || !password) {
+                errorMsg.textContent = 'الرجاء ملء جميع الحقول';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // إرسال بيانات تسجيل الدخول إلى Mikrotik
+            var login_url = '$(link-login-only)';
+            var logout_url = '$(link-logout)';
+            var orig_url = '$(link-orig)';
+
+            if (login_url) {
+                // تكوين نموذج الإرسال
+                var form = document.createElement('form');
+                form.method = 'post';
+                form.action = login_url;
+
+                var usernameInput = document.createElement('input');
+                usernameInput.type = 'hidden';
+                usernameInput.name = 'username';
+                usernameInput.value = username;
+
+                var passwordInput = document.createElement('input');
+                passwordInput.type = 'hidden';
+                passwordInput.name = 'password';
+                passwordInput.value = password;
+
+                form.appendChild(usernameInput);
+                form.appendChild(passwordInput);
+                document.body.appendChild(form);
+                form.submit();
+            } else {
+                errorMsg.textContent = 'جاري الاتصال بـ: ' + username;
+                errorMsg.style.color = '#90ee90';
+                errorMsg.style.display = 'block';
+                setTimeout(() => {
+                    alert('تم الاتصال بنجاح!');
+                }, 1000);
+            }
+        });
+
+        // Mikrotik Integration Variables
+        var chap_id = "$(chap-id)";
+        var chap_challenge = "$(chap-challenge)";
+        var username = "$(username)";
+        var link_login = "$(link-login-only)";
+        var link_logout = "$(link-logout)";
+        var link_orig = "$(link-orig)";
+        var mac = "$(mac)";
+        var ip = "$(ip)";
+    </script>
+</body>
+</html>
